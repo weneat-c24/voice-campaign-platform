@@ -1,2 +1,8 @@
 package com.woolf.voice.agent.domain;
-public enum AgentStatus { DRAFT, ACTIVE, ARCHIVED }
+
+/** Lists the lifecycle states used to control whether an agent can be used by campaigns. */
+public enum AgentStatus {
+  DRAFT,
+  ACTIVE,
+  ARCHIVED
+}

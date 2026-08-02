@@ -1,10 +1,13 @@
 server:
   port: 8083
 spring:
-  application.name: calling-service
-  data.redis:
-    host: ${REDIS_HOST:localhost}
-    port: ${REDIS_PORT:6379}
+  application:
+    name: calling-service
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
 exotel:
   enabled: ${EXOTEL_ENABLED:false}
   base-url: ${EXOTEL_BASE_URL:https://api.exotel.com}
@@ -15,8 +18,10 @@ exotel:
 campaign-service:
   base-url: ${CAMPAIGN_SERVICE_URL:http://localhost:8082}
   enabled: ${CAMPAIGN_SERVICE_ENABLED:false}
+
 agent-service:
   base-url: ${AGENT_SERVICE_URL:http://localhost:8081}
+
 ai-providers:
   remote-enabled: ${AI_PROVIDERS_REMOTE_ENABLED:false}
   openai-api-key: ${OPENAI_API_KEY:}

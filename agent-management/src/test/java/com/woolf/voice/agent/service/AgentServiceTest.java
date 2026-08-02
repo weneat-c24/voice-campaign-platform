@@ -15,22 +15,34 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+/** Verifies that agent service behavior is correct without requiring MongoDB. */
 @ExtendWith(MockitoExtension.class)
 class AgentServiceTest {
-    @Mock AgentRepository repository;
+  @Mock AgentRepository repository;
 
-    @Test
-    void mapsCreateRequestToPersistentConfiguration() {
-        when(repository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
-        AgentService service = new AgentService(repository);
-        CreateAgentRequest request = new CreateAgentRequest(
-                "Collections assistant", "Calls overdue customers", AiProvider.OPENAI_REALTIME,
-                "Be helpful", "Hello", "gpt-realtime", null, null, "voice-1", List.of(), Map.of());
+  /** Ensures create requests are copied into the persisted domain model. */
+  @Test
+  void mapsCreateRequestToPersistentConfiguration() {
+    when(repository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+    AgentService service = new AgentService(repository);
+    CreateAgentRequest request =
+        new CreateAgentRequest(
+            "Collections assistant",
+            "Calls overdue customers",
+            AiProvider.OPENAI_REALTIME,
+            "Be helpful",
+            "Hello",
+            "gpt-realtime",
+            null,
+            null,
+            "voice-1",
+            List.of(),
+            Map.of());
 
-        AgentConfiguration created = service.create(request);
+    AgentConfiguration created = service.create(request);
 
-        assertThat(created.getName()).isEqualTo("Collections assistant");
-        assertThat(created.getProvider()).isEqualTo(AiProvider.OPENAI_REALTIME);
-        assertThat(created.getSystemPrompt()).isEqualTo("Be helpful");
-    }
+    assertThat(created.getName()).isEqualTo("Collections assistant");
+    assertThat(created.getProvider()).isEqualTo(AiProvider.OPENAI_REALTIME);
+    assertThat(created.getSystemPrompt()).isEqualTo("Be helpful");
+  }
 }
