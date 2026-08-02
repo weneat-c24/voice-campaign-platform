@@ -1,0 +1,3 @@
+package com.woolf.voice.campaign.api;
+import com.woolf.voice.campaign.domain.RetryPolicy; import jakarta.validation.constraints.*; import java.time.*; import java.util.*;
+public final class Requests { private Requests(){} public record CreateCampaign(@NotBlank String name,@NotBlank String agentId,@NotBlank String callerPhoneNumber,@NotNull LocalDate startDate,@NotNull LocalDate endDate,@NotNull LocalTime dailyStartTime,@NotNull LocalTime dailyEndTime,@NotBlank String timezone,@NotNull RetryPolicy retryPolicy){} public record AddLead(@NotBlank String phoneNumber,String name,Map<String,String> attributes){} }

@@ -1,0 +1,1 @@
+package com.woolf.voice.campaign.repository; import com.woolf.voice.campaign.domain.*; import java.util.*; import org.springframework.data.mongodb.repository.MongoRepository; public interface LeadRepository extends MongoRepository<Lead,String>{ List<Lead> findByCampaignId(String campaignId); }

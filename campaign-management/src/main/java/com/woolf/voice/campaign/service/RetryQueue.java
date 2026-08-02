@@ -1,0 +1,3 @@
+package com.woolf.voice.campaign.service;
+import java.time.Instant; import java.util.*; import org.springframework.data.redis.core.StringRedisTemplate; import org.springframework.stereotype.Component;
+@Component public class RetryQueue { private static final String KEY="campaign:due-leads"; private final StringRedisTemplate redis; public RetryQueue(StringRedisTemplate redis){this.redis=redis;} public void schedule(String leadId, Instant dueAt){redis.opsForZSet().add(KEY,leadId,dueAt.toEpochMilli());} public Set<String> popDue(Instant now,int limit){Set<String> ids=redis.opsForZSet().rangeByScore(KEY,0,now.toEpochMilli(),0,limit); if(ids!=null) ids.forEach(id->redis.opsForZSet().remove(KEY,id)); return ids==null?Set.of():ids;} }

@@ -1,0 +1,1 @@
+package com.woolf.voice.campaign.repository; import com.woolf.voice.campaign.domain.*; import java.util.*; import org.springframework.data.mongodb.repository.MongoRepository; public interface CampaignRepository extends MongoRepository<Campaign,String>{ List<Campaign> findByStatus(CampaignStatus status); }

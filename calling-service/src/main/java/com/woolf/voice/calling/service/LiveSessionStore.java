@@ -1,0 +1,3 @@
+package com.woolf.voice.calling.service;
+import com.woolf.voice.calling.domain.*; import java.time.*; import java.util.*; import org.springframework.data.redis.core.*; import org.springframework.stereotype.Component;
+@Component public class LiveSessionStore {private final ValueOperations<String,LiveCallSession> values; public LiveSessionStore(RedisTemplate<String,LiveCallSession> redis){values=redis.opsForValue();} private String key(String id){return "live-call:"+id;} public void save(LiveCallSession s){values.set(key(s.sessionId()),s,Duration.between(Instant.now(),s.expiresAt()));} public Optional<LiveCallSession> get(String id){return Optional.ofNullable(values.get(key(id)));}}

@@ -1,0 +1,23 @@
+server:
+  port: 8083
+spring:
+  application.name: calling-service
+  data.redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+exotel:
+  enabled: ${EXOTEL_ENABLED:false}
+  base-url: ${EXOTEL_BASE_URL:https://api.exotel.com}
+  sid: ${EXOTEL_SID:}
+  api-key: ${EXOTEL_API_KEY:}
+  api-token: ${EXOTEL_API_TOKEN:}
+  callback-url: ${CALLBACK_URL:http://localhost:8083/api/v1/calls/exotel/status}
+campaign-service:
+  base-url: ${CAMPAIGN_SERVICE_URL:http://localhost:8082}
+  enabled: ${CAMPAIGN_SERVICE_ENABLED:false}
+agent-service:
+  base-url: ${AGENT_SERVICE_URL:http://localhost:8081}
+ai-providers:
+  remote-enabled: ${AI_PROVIDERS_REMOTE_ENABLED:false}
+  openai-api-key: ${OPENAI_API_KEY:}
+  elevenlabs-api-key: ${ELEVENLABS_API_KEY:}

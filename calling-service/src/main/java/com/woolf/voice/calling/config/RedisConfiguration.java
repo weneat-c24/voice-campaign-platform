@@ -1,0 +1,3 @@
+package com.woolf.voice.calling.config;
+import com.woolf.voice.calling.domain.LiveCallSession; import org.springframework.context.annotation.*; import org.springframework.data.redis.connection.RedisConnectionFactory; import org.springframework.data.redis.core.RedisTemplate; import org.springframework.data.redis.serializer.*;
+@Configuration public class RedisConfiguration {@Bean RedisTemplate<String,LiveCallSession> liveCallRedisTemplate(RedisConnectionFactory f){RedisTemplate<String,LiveCallSession> t=new RedisTemplate<>();t.setConnectionFactory(f);t.setKeySerializer(new StringRedisSerializer());t.setValueSerializer(new GenericJackson2JsonRedisSerializer());return t;}}
