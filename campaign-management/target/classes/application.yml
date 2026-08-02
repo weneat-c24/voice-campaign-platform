@@ -1,0 +1,15 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: campaign-management
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/voice_platform}
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+calling-service:
+  base-url: ${CALLING_SERVICE_URL:http://localhost:8083}
+  enabled: ${CALLING_SERVICE_ENABLED:false}
